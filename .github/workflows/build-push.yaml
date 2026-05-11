@@ -4,6 +4,10 @@ run-name: Build and Push Docker Image
 ## TRIGGERS
 on:
   workflow_dispatch:
+    inputs:
+      image-version:
+        type: string
+        required: true
     
 jobs:
   build-push:
@@ -23,5 +27,5 @@ jobs:
         with:
           context: .
           push: true
-          tags: mariamgameel/nginx-app:v1
+          tags: mariamgameel/nginx-app:${{ inputs.image-version }}
         
